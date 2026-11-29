@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd9e2">
+<title>Niki, one tiny message 🧸</title>
+<meta name="description" content="A very serious apology from Akshay">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --milk:#ffe4ea; --berry:#e23e72; --plum:#4a1730; --butter:#ffd86b; --mint:#b9f0d8; --card:#fff8fa;
+  --font:'Baloo 2',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --hand:'Caveat','Comic Sans MS',cursive;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  font-family:var(--font);color:var(--plum);
+  background:radial-gradient(circle at 20% 10%,#fff0f4 0,var(--milk) 45%,#ffc6d6 100%);
+  overflow:hidden;touch-action:manipulation;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#float{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#float span{position:absolute;bottom:-40px;opacity:.55;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+main{position:relative;z-index:1;height:100%;display:grid;place-items:center;padding:16px}
+.scene{display:none;width:100%;max-width:420px;text-align:center}
+.scene.on{display:block;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:3px solid var(--plum);border-radius:28px;padding:26px 20px;box-shadow:0 8px 0 var(--plum)}
+h1{font-size:2rem;line-height:1.1;margin:.2em 0 .3em;font-weight:800}
+h2{font-size:1.5rem;line-height:1.15;margin:.2em 0 .4em;font-weight:800}
+p{margin:.4em 0 .9em;font-size:1.08rem;line-height:1.4;font-weight:500}
+.hand{font-family:var(--hand);font-size:1.5rem;color:var(--berry)}
+.big{font-size:84px;line-height:1;display:block;margin:6px 0}
+.bear{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+
+button{
+  font:inherit;font-weight:700;font-size:1.1rem;color:var(--plum);
+  background:var(--butter);border:3px solid var(--plum);border-radius:999px;
+  padding:12px 22px;margin:6px;cursor:pointer;box-shadow:0 5px 0 var(--plum);
+  transition:transform .08s,box-shadow .08s;
+}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--plum)}
+button.pink{background:var(--berry);color:#fff}
+button.mint{background:var(--mint)}
+button:focus-visible{outline:3px dashed var(--berry);outline-offset:3px}
+
+/* anger meter */
+.meter{height:26px;border:3px solid var(--plum);border-radius:99px;background:#fff;overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff6b6b,#ff9e5e);transition:width .35s,background .35s}
+.cap{min-height:1.5em;font-family:var(--hand);font-size:1.45rem;color:var(--berry)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px) rotate(-6deg)}75%{transform:translateX(8px) rotate(6deg)}}
+
+/* apology cards */
+.slide{min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0 10px}
+.dots b{width:11px;height:11px;border-radius:50%;background:#f3b9c8;border:2px solid var(--plum)}
+.dots b.on{background:var(--berry)}
+
+/* treats */
+.treats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.treat{background:#fff;border:3px solid var(--plum);border-radius:20px;padding:12px 6px;margin:0;font-size:1rem;box-shadow:0 5px 0 var(--plum)}
+.treat span{display:block;font-size:40px}
+.treat.got{background:var(--mint)}
+.treat.got::after{content:" ✓"}
+
+/* final */
+.btnrow{position:relative;min-height:120px}
+#yes{transition:transform .25s}
+#no{position:relative;transition:left .15s,top .15s}
+#no.run{position:fixed;z-index:20}
+.cert{border:3px dashed var(--berry);border-radius:20px;padding:14px;margin:12px 0;background:#fff}
+.mute{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:30;margin:0;padding:6px 12px;font-size:1rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="float" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button class="mute" id="mute" aria-label="Toggle sounds">🔊</button>
+
+<main>
+  <!-- 1. Intro -->
+  <section class="scene card on" id="s1">
+    <span class="big bear">🧸</span>
+    <h1>Psst… Niki!</h1>
+    <p>Someone very silly named <b id="him"></b> has an <b>official, urgent, super-serious</b> message for you.</p>
+    <p class="hand">(please don't close this tab 🥺)</p>
+    <button class="pink" data-next>Open message 💌</button>
+  </section>
+
+  <!-- 2. Anger meter -->
+  <section class="scene card" id="s2">
+    <h2>First, a quick scan…</h2>
+    <p>Current <b>Vaashi Level</b> of Niki:</p>
+    <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
+    <div id="pct" style="font-weight:800">100%</div>
+    <span class="big" id="face">😤</span>
+    <div class="cap" id="cap">Danger. Cheeks are hiding.</div>
+    <button class="pink" id="pinch">Pinch Akshay's cheeks 🤏</button>
+    <p style="font-size:.9rem;margin:0">keep tapping until Vaashi Level hits 0%</p>
+  </section>
+
+  <!-- 3. Apology cards -->
+  <section class="scene card" id="s3">
+    <div class="slide">
+      <span class="big" id="aEmoji">🙇</span>
+      <h2 id="aTitle"></h2>
+      <p id="aText"></p>
+    </div>
+    <div class="dots" id="dots"></div>
+    <button class="mint" id="back">Back</button>
+    <button class="pink" id="fwd">Next 💗</button>
+  </section>
+
+  <!-- 4. Treats -->
+  <section class="scene card" id="s4">
+    <h2>Akshay's Sorry Shop 🛍️</h2>
+    <p>Everything is <b>free</b> (paid by Akshay). Tap what you want!</p>
+    <div class="treats" id="treats"></div>
+    <div class="cap" id="cartMsg">Your cart is empty. Be greedy. 😌</div>
+    <button class="pink" id="checkout" hidden>Checkout 🎁</button>
+  </section>
+
+  <!-- 5. Final -->
+  <section class="scene card" id="s5">
+    <span class="big bear">🥺</span>
+    <h1>Niki, will you forgive me?</h1>
+    <p id="q2">Please? I'll be good. Mostly. 🙏</p>
+    <div class="btnrow" id="row">
+      <button class="pink" id="yes">Yes, forgiven 💖</button>
+      <button id="no">No 😒</button>
+    </div>
+  </section>
+
+  <!-- 6. Win -->
+  <section class="scene card" id="s6">
+    <span class="big bear">🥰</span>
+    <h1>YAY!! Forgiven!</h1>
+    <p>Official certificate from the Ministry of Hugs:</p>
+    <div class="cert">
+      <div class="hand" style="font-size:1.7rem">Hug Coupon</div>
+      <p style="margin:.2em 0">Valid for <b>1 big hug</b>, <b>1 treat</b> &amp; <b>unlimited cheek pinches</b>, redeemable by <b id="her2"></b> from <b id="him2"></b>.</p>
+      <div style="font-size:.9rem" id="date"></div>
+    </div>
+    <p class="hand">I love you, my angry baby 💞</p>
+    <button class="mint" id="again">Play again 🔁</button>
+  </section>
+</main>
+
+<script>
+/* ================= EDIT THESE ================= */
+const CONFIG = {
+  her: "Niki",
+  him: "Akshay",
+  // The apology cards. Add, remove or rewrite as you like.
+  cards: [
+    {e:"🙇", t:"I'm sorry, Niki", m:"I made a mistake and I know it hurt you. I'm not going to make excuses."},
+    {e:"🧠", t:"I understand now", m:"I thought about it properly. You had every right to be upset, and I should have listened better."},
+    {e:"🤝", t:"My promise", m:"I'll be more careful, more patient, and I'll talk to you before things get big."},
+    {e:"💗", t:"You matter to me", m:"Your smile is my favourite thing in the world, and I hate when I'm the reason it's gone."}
+  ],
+  treats: [
+    {e:"🍫", n:"Chocolate"},
+    {e:"🍦", n:"Ice cream"},
+    {e:"🤗", n:"Big hug"},
+    {e:"📞", n:"Long call"}
+  ]
+};
+/* ============================================== */
+
+const $ = s => document.querySelector(s);
+const scenes = [...document.querySelectorAll('.scene')];
+function go(id){
+  scenes.forEach(s => s.classList.toggle('on', s.id === id));
+  buzz(15);
+}
+let sound = true;
+$('#mute').onclick = () => { sound = !sound; $('#mute').textContent = sound ? '🔊' : '🔇'; };
+function buzz(ms){ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} }
+
+/* tiny sound effects (no files needed) */
+let ac;
+function beep(f=660, d=.12, type='sine'){
+  if(!sound) return;
+  try{
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(.12, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d);
+    o.connect(g); g.connect(ac.destination);
+    o.start(); o.stop(ac.currentTime + d);
+  }catch(e){}
+}
+function chime(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*110)); }
+
+/* names */
+$('#him').textContent = $('#him2').textContent = CONFIG.him;
+$('#her2').textContent = CONFIG.her;
+$('#date').textContent = new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+
+/* floating emojis in the background */
+const floaters = ['💗','🧸','🌸','🍫','✨','🐻','💕','🍓'];
+setInterval(() => {
+  const s = document.createElement('span');
+  s.textContent = floaters[Math.random()*floaters.length|0];
+  s.style.left = Math.random()*100 + 'vw';
+  s.style.fontSize = (18 + Math.random()*28) + 'px';
+  s.style.animationDuration = (7 + Math.random()*6) + 's';
+  $('#float').appendChild(s);
+  setTimeout(() => s.remove(), 14000);
+}, 700);
+
+/* scene 1 */
+document.querySelectorAll('[data-next]').forEach(b => b.onclick = () => { beep(700); go('s2'); });
+
+/* scene 2: Vaashi meter */
+let level = 100;
+const faces = [[75,'😤','Still angry. Cheeks are hiding.'],[50,'😠','Okay okay, that tickled a bit…'],[25,'🙄','I am NOT smiling. (I am.)'],[1,'🥹','Fine… the cheeks are kinda cute.'],[0,'😊','Vaashi Level: 0%. Cleared!']];
+$('#pinch').onclick = () => {
+  level = Math.max(0, level - (8 + Math.random()*10 | 0));
+  $('#bar').style.width = level + '%';
+  $('#pct').textContent = level + '%';
+  const f = faces.find(x => level >= x[0] && !(x[0]===0)) || faces[4];
+  const pick = level === 0 ? faces[4] : f;
+  $('#face').textContent = pick[1];
+  $('#cap').textContent = pick[2];
+  $('#bar').style.background = level > 50 ? '' : 'linear-gradient(90deg,#ffb35e,#ffd86b)';
+  const fe = $('#face'); fe.classList.remove('shake'); void fe.offsetWidth; fe.classList.add('shake');
+  beep(300 + (100-level)*6, .1, 'triangle'); buzz(25);
+  if(level === 0){ chime(); burst(innerWidth/2, innerHeight/2, 30); setTimeout(() => go('s3'), 1100); }
+};
+
+/* scene 3: apology cards */
+let ci = 0;
+function renderCard(){
+  const c = CONFIG.cards[ci];
+  $('#aEmoji').textContent = c.e; $('#aTitle').textContent = c.t; $('#aText').textContent = c.m;
+  $('#dots').innerHTML = CONFIG.cards.map((_,i)=>`<b class="${i===ci?'on':''}"></b>`).join('');
+  $('#back').style.visibility = ci === 0 ? 'hidden' : 'visible';
+  $('#fwd').textContent = ci === CONFIG.cards.length-1 ? 'One last thing 🎁' : 'Next 💗';
+}
+$('#back').onclick = () => { ci = Math.max(0, ci-1); renderCard(); beep(500); };
+$('#fwd').onclick = () => {
+  beep(800);
+  if(ci === CONFIG.cards.length-1){ go('s4'); return; }
+  ci++; renderCard();
+};
+renderCard();
+
+/* scene 4: treat shop */
+const got = new Set();
+$('#treats').innerHTML = CONFIG.treats.map((t,i)=>`<button class="treat" data-i="${i}"><span>${t.e}</span>${t.n}</button>`).join('');
+$('#treats').onclick = e => {
+  const b = e.target.closest('.treat'); if(!b) return;
+  const i = +b.dataset.i;
+  got.has(i) ? got.delete(i) : got.add(i);
+  b.classList.toggle('got', got.has(i));
+  beep(900, .1); buzz(15);
+  $('#cartMsg').textContent = got.size ? `${got.size} item${got.size>1?'s':''} in cart. Good choice! 😋` : 'Your cart is empty. Be greedy. 😌';
+  $('#checkout').hidden = !got.size;
+};
+$('#checkout').onclick = () => { chime(); burst(innerWidth/2, innerHeight/2, 25); setTimeout(() => go('s5'), 600); };
+
+/* scene 5: the runaway No button */
+let dodges = 0, yesScale = 1;
+const noTexts = ['No 😒','Are you sure? 🥺','Really? 😢','Pleaseee 🙏','Last chance 😭','Okay I\'ll cry 😭','Just press Yes na 💖'];
+const no = $('#no'), yes = $('#yes');
+function dodge(e){
+  if(e) e.preventDefault();
+  dodges++;
+  no.classList.add('run');
+  const w = no.offsetWidth, h = no.offsetHeight;
+  no.style.left = Math.max(8, Math.random()*(innerWidth - w - 16)) + 'px';
+  no.style.top  = Math.max(60, Math.random()*(innerHeight - h - 80)) + 'px';
+  no.textContent = noTexts[Math.min(dodges, noTexts.length-1)];
+  yesScale = Math.min(2.2, 1 + dodges*.15);
+  yes.style.transform = `scale(${yesScale})`;
+  beep(250, .08, 'square'); buzz(20);
+  if(dodges >= 3) $('#q2').textContent = 'The No button is scared of you 😂';
+}
+no.addEventListener('pointerdown', dodge);
+no.addEventListener('mouseenter', dodge);
+no.addEventListener('click', e => e.preventDefault());
+yes.onclick = () => {
+  chime(); buzz([40,30,80]);
+  no.classList.remove('run');
+  go('s6');
+  burst(innerWidth/2, innerHeight/3, 80);
+  const t = setInterval(() => burst(Math.random()*innerWidth, Math.random()*innerHeight/2, 20), 450);
+  setTimeout(() => clearInterval(t), 3500);
+};
+$('#again').onclick = () => {
+  level = 100; ci = 0; dodges = 0; got.clear();
+  $('#bar').style.width = '100%'; $('#pct').textContent = '100%';
+  $('#face').textContent = '😤'; $('#cap').textContent = 'Danger. Cheeks are hiding.';
+  document.querySelectorAll('.treat').forEach(b => b.classList.remove('got'));
+  $('#checkout').hidden = true; $('#cartMsg').textContent = 'Your cart is empty. Be greedy. 😌';
+  no.classList.remove('run'); no.textContent = 'No 😒'; no.style.left = no.style.top = '';
+  yes.style.transform = ''; $('#q2').textContent = 'Please? I\'ll be good. Mostly. 🙏';
+  renderCard(); go('s1');
+};
+
+/* emoji confetti */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let parts = [], raf;
+function size(){ cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+addEventListener('resize', size); size();
+const bits = ['💖','💗','🌸','✨','🍓','🧸','💕','🎉'];
+function burst(x, y, n){
+  for(let i=0;i<n;i++){
+    const a = Math.random()*Math.PI*2, v = 3 + Math.random()*7;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:Math.random()*6,vr:(Math.random()-.5)*.3,
+      s:16+Math.random()*20,c:bits[Math.random()*bits.length|0],life:90+Math.random()*50});
+  }
+  if(!raf) raf = requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts = parts.filter(p => p.life-- > 0);
+  parts.forEach(p => {
+    p.vy += .22; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r);
+    cx.globalAlpha = Math.min(1, p.life/30);
+    cx.font = p.s + 'px serif'; cx.textAlign = 'center'; cx.fillText(p.c,0,0);
+    cx.restore();
+  });
+  raf = parts.length ? requestAnimationFrame(tick) : null;
+}
+</script>
+</body>
+</html>
